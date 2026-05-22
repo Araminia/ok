@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday, My Love ♡</title>
+<meta name="description" content="A neon love letter, just for you." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Monoton&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --bg:#0a0612;
+  --fg:#f3e8ff;
+  --muted:#a394b8;
+  --pink:oklch(0.72 0.28 335);
+  --purple:oklch(0.65 0.27 300);
+  --cyan:oklch(0.82 0.2 200);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden
+}
+body{min-height:100vh;position:relative}
+
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 20%, oklch(0.3 0.25 320 / .25), transparent 50%),
+    radial-gradient(circle at 80% 80%, oklch(0.3 0.25 280 / .25), transparent 50%),
+    linear-gradient(oklch(0.7 0.25 320 / .06) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, oklch(0.7 0.25 320 / .06) 1px, transparent 1px) 0 0/40px 40px;
+}
+.bits{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bits span{position:absolute;bottom:-40px;animation:floatUp linear infinite}
+main{position:relative;z-index:1}
+
+.neon-pink{color:var(--pink);text-shadow:0 0 8px var(--pink),0 0 18px oklch(0.72 0.28 335 / .5)}
+.neon-purple{color:var(--purple);text-shadow:0 0 8px var(--purple),0 0 18px oklch(0.65 0.27 300 / .5)}
+.neon-cyan{color:var(--cyan);text-shadow:0 0 6px var(--cyan)}
+.glow-pink{box-shadow:0 0 24px oklch(0.72 0.28 335 / .35),inset 0 0 12px oklch(0.72 0.28 335 / .15);border:1px solid oklch(0.72 0.28 335 / .5)}
+.glow-purple{box-shadow:0 0 28px oklch(0.65 0.27 300 / .3),inset 0 0 14px oklch(0.65 0.27 300 / .12);border:1px solid oklch(0.65 0.27 300 / .4)}
+.glass-dark{background:linear-gradient(180deg,oklch(0.15 0.06 300 / .6),oklch(0.1 0.05 300 / .6));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.text-gradient{background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;gap:12px}
+.brand{font-size:11px;letter-spacing:.4em;font-weight:700}
+
+.voice-controls{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px}
+.vc-btn{width:32px;height:32px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:transform .15s,opacity .2s;font-weight:700}
+.vc-btn:hover:not(:disabled){transform:scale(1.1)}
+.vc-btn:disabled{opacity:.3;cursor:not-allowed}
+.vc-vol{display:flex;align-items:center;gap:6px;padding-left:6px;border-left:1px solid oklch(0.7 0.25 320 / .3)}
+.vc-icon{font-size:12px}
+.vc-slider{-webkit-appearance:none;appearance:none;width:70px;height:3px;background:oklch(0.4 0.1 300 / .5);border-radius:999px;outline:none;cursor:pointer}
+.vc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);cursor:pointer}
+.vc-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);cursor:pointer;border:0}
+
+.tap-hint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:40;font-size:11px;letter-spacing:.3em;font-weight:700;padding:10px 18px;border-radius:999px;background:oklch(0.1 0.05 300 / .7);backdrop-filter:blur(8px);border:1px solid oklch(0.72 0.28 335 / .4);animation:fadeUp .6s ease both,pulseGlow 2s ease-in-out infinite;pointer-events:none}
+.tap-hint.hidden{display:none}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 24px 48px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.5em;font-weight:700;display:block;animation:fadeUp .8s ease both}
+.title{font-family:'Monoton',system-ui;font-size:clamp(48px,9vw,112px);letter-spacing:.05em;line-height:1;margin-top:24px;font-weight:900;animation:fadeUp .8s .1s ease both}
+.name{font-family:'Dancing Script',cursive;font-size:clamp(40px,6vw,72px);margin-top:16px;cursor:text;outline:none;animation:fadeUp .8s .2s ease both;border-bottom:1px dashed oklch(0.72 0.28 335 / .4);padding:0 8px}
+.name:focus{border-bottom-color:var(--pink)}
+.love-scene{margin-top:40px;max-width:480px;width:100%;animation:drift 6s ease-in-out infinite}
+.dancing-img{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 24px oklch(0.65 0.27 300 / .6)) drop-shadow(0 0 40px oklch(0.72 0.28 335 / .4))}
+.muted{color:var(--muted);max-width:480px;margin:36px auto 0;font-size:14px;letter-spacing:.04em}
+.muted.small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-top:8px}
+
+.block{max-width:760px;margin:0 auto;padding:72px 24px;text-align:center}
+.section-title{font-family:'Monoton',system-ui;font-size:clamp(28px,5vw,56px);letter-spacing:.08em;margin-top:14px;font-weight:900}
+
+.cake-btn{display:block;margin:36px auto 0;background:transparent;border:0;cursor:pointer;color:inherit}
+.cake-btn svg{width:220px}
+.cake-label{margin-top:12px;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.cake-btn:hover .cake-label{color:var(--pink);text-shadow:0 0 8px var(--pink)}
+
+.game{border-radius:24px;padding:24px;text-align:left;margin-top:24px}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.game-head h3{font-size:clamp(20px,3vw,28px);letter-spacing:.08em;font-weight:700}
+.score{padding:6px 16px;border-radius:999px;font-size:11px;letter-spacing:.2em;font-weight:700}
+.italic{font-style:italic;font-size:13px}
+.arena{position:relative;height:380px;border-radius:16px;overflow:hidden;border:1px solid oklch(0.7 0.25 320 / .25);background:oklch(0.1 0.05 300 / .6);margin-top:16px}
+.arena::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;background:repeating-linear-gradient(0deg,transparent 0 2px,oklch(0.7 0.25 320 / .1) 2px 3px)}
+.balloon{position:absolute;bottom:-60px;border:0;background:transparent;cursor:pointer;padding:0;transition:transform .15s}
+.balloon:hover{transform:scale(1.1)}
+.balloon .bubble{width:44px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1a0a2a;font-size:16px}
+.balloon .string{width:1px;height:40px;margin:0 auto}
+.pop-fx{position:absolute;pointer-events:none;font-size:22px;font-weight:700;animation:pop .5s ease forwards;color:var(--pink);text-shadow:0 0 8px var(--pink)}
+
+.kiss{margin-top:32px;height:260px;border-radius:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;user-select:none}
+.kiss .big{font-size:56px}
+.kiss-fx{position:absolute;font-size:24px;font-weight:700;pointer-events:none;animation:kiss 1.4s ease forwards;color:var(--pink);text-shadow:0 0 8px var(--pink)}
+
+.letter-wrap{max-width:640px}
+.letter{border-radius:24px;padding:36px;text-align:left;position:relative;overflow:hidden}
+.letter::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent)}
+.letter p{margin-top:14px;line-height:1.7;color:oklch(0.95 0.02 320 / .85)}
+.letter .script{font-family:'Dancing Script',cursive;font-size:26px;margin-top:18px}
+.letter .script.right{text-align:right;font-size:30px}
+.read-btn{margin-top:24px;padding:8px 18px;border-radius:999px;font-size:11px;letter-spacing:.25em;font-weight:700;cursor:pointer;background:transparent;color:inherit;transition:transform .2s}
+.read-btn:hover{transform:scale(1.05)}
+
+.footer{text-align:center;padding:40px 16px;font-size:10px;letter-spacing:.5em;font-weight:700}
+
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.15)}50%{transform:scale(1)}75%{transform:scale(1.1)}}
+@keyframes pulseGlow{0%,100%{filter:drop-shadow(0 0 8px oklch(0.72 0.28 335 / .5))}50%{filter:drop-shadow(0 0 18px oklch(0.72 0.28 335 / .9))}}
+@keyframes flicker{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8) translateY(-30px);opacity:0}}
+@keyframes kiss{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-80px) scale(1.6);opacity:0}}
+@keyframes balloonRise{from{transform:translateY(0)}to{transform:translateY(-460px)}}
+.heartbeat{animation:heartbeat 1.4s ease-in-out infinite}
+.sway{animation:sway 4s ease-in-out infinite}
+.pulse-glow{animation:pulseGlow 2.4s ease-in-out infinite}
+.flicker{animation:flicker 2s ease-in-out infinite}
+
+@media (max-width:520px){
+  .voice-controls{padding:4px 8px;gap:6px}
+  .vc-slider{width:50px}
+  .brand{font-size:9px;letter-spacing:.3em}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="bits" id="bits"></div>
+
+<header class="topbar">
+  <div class="brand neon-pink">♡ FOR · U ♡</div>
+  <div class="voice-controls glass-dark glow-pink">
+    <button class="vc-btn neon-pink" id="btnVoice" title="Enable voice">▶</button>
+    <button class="vc-btn neon-purple" id="btnPause" title="Pause" disabled>❚❚</button>
+    <div class="vc-vol">
+      <span class="vc-icon neon-cyan" id="volIcon">🔊</span>
+      <input type="range" min="0" max="1" step="0.05" value="1" class="vc-slider" id="volSlider" aria-label="Voice volume" />
+    </div>
+  </div>
+</header>
+
+<div class="tap-hint neon-pink" id="tapHint">tap anywhere ♡ i wanna say hi</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow neon-cyan">✧ A TINY LOVE RAVE ✧</span>
+    <h1 class="title text-gradient">HAPPY<br />BIRTHDAY</h1>
+    <div class="name neon-pink" contenteditable="true" id="name">My Love ♡</div>
+
+    <div class="love-scene">
+      <img src="dancing-girls.png" alt="Two girls dancing, glowing in neon pink and purple" width="800" height="800" class="dancing-img pulse-glow sway" />
+    </div>
+
+    <p class="muted">scroll down. i built something special for you. ✦</p>
+    <p class="muted small neon-purple" id="heroHint">tap anywhere — i'll whisper ♡</p>
+  </section>
+
+  <!-- CAKE -->
+  <section class="block">
+    <span class="eyebrow neon-cyan">— 01 / WISH —</span>
+    <h2 class="section-title text-gradient">MAKE A WISH</h2>
+    <button class="cake-btn" id="cakeBtn">
+      <svg viewBox="0 0 200 180">
+        <g id="candles">
+          <rect x="58" y="30" width="4" height="30" fill="oklch(0.8 0.15 335)" />
+          <ellipse class="flame flicker" cx="60" cy="24" rx="4" ry="8" fill="oklch(0.9 0.2 80)" style="filter:drop-shadow(0 0 6px oklch(0.9 0.2 80))" />
+          <rect x="98" y="30" width="4" height="30" fill="oklch(0.8 0.15 335)" />
+          <ellipse class="flame flicker" cx="100" cy="24" rx="4" ry="8" fill="oklch(0.9 0.2 80)" style="filter:drop-shadow(0 0 6px oklch(0.9 0.2 80))" />
+          <rect x="138" y="30" width="4" height="30" fill="oklch(0.8 0.15 335)" />
+          <ellipse class="flame flicker" cx="140" cy="24" rx="4" ry="8" fill="oklch(0.9 0.2 80)" style="filter:drop-shadow(0 0 6px oklch(0.9 0.2 80))" />
+        </g>
+        <rect x="40" y="60" width="120" height="40" rx="6" fill="oklch(0.4 0.2 335)" />
+        <rect x="30" y="100" width="140" height="50" rx="8" fill="oklch(0.5 0.22 300)" />
+        <circle cx="60" cy="100" r="5" fill="oklch(0.82 0.2 200)" />
+        <circle cx="100" cy="100" r="5" fill="oklch(0.72 0.28 335)" />
+        <circle cx="140" cy="100" r="5" fill="oklch(0.82 0.2 200)" />
+      </svg>
+      <div class="cake-label" id="cakeLabel">TAP TO BLOW</div>
+    </button>
+  </section>
+
+  <!-- GAME -->
+  <section class="block">
+    <span class="eyebrow neon-cyan">— 02 / PLAY —</span>
+    <h2 class="section-title text-gradient">LITTLE GAME</h2>
+    <div class="game glass-dark glow-purple">
+      <div class="game-head">
+        <h3 class="neon-pink">POP · THE · HEARTS</h3>
+        <span class="score glow-pink neon-pink">SCORE <span id="score">00</span></span>
+      </div>
+      <p class="italic" style="color:var(--muted)">— you're my favorite person</p>
+      <div class="arena" id="arena"></div>
+    </div>
+  </section>
+
+  <!-- KISS -->
+  <section class="block">
+    <span class="eyebrow neon-cyan">— 03 / SEND —</span>
+    <h2 class="section-title text-gradient">KISS ZONE</h2>
+    <p class="muted">tap anywhere ♡</p>
+    <div class="kiss glass-dark glow-pink" id="kissZone">
+      <div class="big neon-pink heartbeat">♡</div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="block letter-wrap">
+    <span class="eyebrow neon-cyan">— 04 / FOR YOU —</span>
+    <h2 class="section-title text-gradient">LOVE LETTER</h2>
+    <div class="letter glass-dark glow-purple">
+      <div class="script neon-pink">my love,</div>
+      <p>Happy birthday, loveee!</p>
+      <p>Sorry kasi ito lang muna maibibigay ko for now. Naunahan mo na naman kasi ako, parang lagi kang advance sa mga plano ko. Pero, wala mang physical gift this time, I hope you're still happy in this little gift I made for you kasi gusto ko pa rin may something special kang matatanggap from me today.</p>
+      <p>By the way, 4th birthday mo na pala 'to na tayo pa rin. Four years mo nang sine-celebrate birthday mo na tayo pa rin kahit magkalayo tayo. Ang dami na nating pinagdaanan habang LDR, pero nandito pa rin tayo. Honestly, nakaka-proud isipin na kahit hindi tayo laging magkasama physically, ikaw pa rin ’yong gusto kong kausap araw-araw at kasama sa lahat ng plans ko. I just want you to know na mas gumagaan lahat kapag nandiyan ka. Kahit through calls lang, chats, random updates, o simpleng tanong mo like “kumain ka na ba?” somehow napapakalma at napapasaya mo pa rin ako.</p>
+      <p>Today is all about you. Gusto ko lang na maging masaya ka today at maramdaman mong sobrang special mo, not just today, pero araw-araw. Minsan nga naiisip ko, ang daya mo eh. Kahit screen lang pagitan natin, ikaw pa rin pinakamalapit sa puso ko.</p>
+      <p>Kaya ayon, walang bonggang regalo this time. Ako muna, still here, still choosing you, at hanggang ngayon ikaw pa rin ’yong taong gusto kong makasama sa bawat birthday mo na darating.</p>
+      <p>Happy birthday ulit, lovee. Sana maging masaya araw mo today. Kahit malayo ako, alam mong nandito lang ako palagi para sa’yo. Let’s make this birthday feel special in our own simple way, hanggang sa dumating 'yong birthdays na hindi na tayo kailangang magkalayo. I love you so much. loveee. Hope you're happy with this. </p>
+      <div class="script right neon-pink">— yours, always ♡</div>
+      <button class="read-btn glow-pink neon-pink" id="readBtn">♪ READ TO ME</button>
+    </div>
+  </section>
+
+  <footer class="footer neon-purple">MADE · WITH · ♡ · FOR · YOU</footer>
+</main>
+
+<script>
+  /* =========================
+   🎵 HAPPY BIRTHDAY SONG ADD-ON (NO UI CHANGES)
+   ========================= */
+
+(function () {
+  let ctx;
+  let playing = false;
+
+  const notes = [
+    264, 264, 297, 264, 352, 330,
+    264, 264, 297, 264, 396, 352,
+    264, 264, 528, 440, 352, 330, 297,
+    466, 466, 440, 352, 396, 352
+  ];
+
+  function init() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+  }
+
+  function playTone(freq, start, duration) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.25, start + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(start);
+    osc.stop(start + duration);
+  }
+
+  function playSong() {
+    if (!playing) return;
+
+    init();
+
+    const now = ctx.currentTime;
+    let t = now;
+
+    for (let i = 0; i < notes.length; i++) {
+      playTone(notes[i], t, 0.35);
+      t += 0.4;
+    }
+
+    // loop softly
+    setTimeout(playSong, notes.length * 400);
+  }
+
+  function startOnFirstInteraction() {
+    if (playing) return;
+    playing = true;
+
+    init();
+    ctx.resume();
+
+    playSong();
+
+    window.removeEventListener("pointerdown", startOnFirstInteraction);
+    window.removeEventListener("keydown", startOnFirstInteraction);
+  }
+
+  window.addEventListener("pointerdown", startOnFirstInteraction);
+  window.addEventListener("keydown", startOnFirstInteraction);
+})();
+/* ---------- floating bits ---------- */
+(function(){
+  var bits = document.getElementById('bits');
+  var chars = ['♡','✦','✧','♥'];
+  for (var i=0;i<18;i++){
+    var s = document.createElement('span');
+    var hue = i%2===0 ? 335 : 300;
+    s.textContent = chars[i%4];
+    s.style.left = ((i*53)%100)+'%';
+    s.style.animationDelay = ((i*0.7)%9)+'s';
+    s.style.animationDuration = (9+((i*1.3)%8))+'s';
+    s.style.fontSize = (10+((i*3)%14))+'px';
+    s.style.color = 'oklch(0.75 0.25 '+hue+')';
+    s.style.textShadow = '0 0 8px oklch(0.75 0.25 '+hue+')';
+    bits.appendChild(s);
+  }
+})();
+
+/* ---------- voice ---------- */
+var voice = null, voiceOn = false, volume = 1, isPaused = false;
+var btnVoice = document.getElementById('btnVoice');
+var btnPause = document.getElementById('btnPause');
+var volSlider = document.getElementById('volSlider');
+var volIcon = document.getElementById('volIcon');
+var tapHint = document.getElementById('tapHint');
+var heroHint = document.getElementById('heroHint');
+
+function pickVoice(){
+  if (!('speechSynthesis' in window)) return;
+  var voices = window.speechSynthesis.getVoices();
+  voice = voices.find(function(v){return /female|samantha|victoria|karen|zira|google.*female/i.test(v.name);})
+       || voices.find(function(v){return v.lang.indexOf('en')===0;})
+       || voices[0] || null;
+}
+if ('speechSynthesis' in window){
+  pickVoice();
+  window.speechSynthesis.onvoiceschanged = pickVoice;
+}
+
+function say(text, opts){
+  if (!('speechSynthesis' in window) || !voiceOn) return;
+  opts = opts || {};
+  var u = new SpeechSynthesisUtterance(text);
+  if (voice) u.voice = voice;
+  u.rate = opts.rate || 0.95;
+  u.pitch = opts.pitch || 1.2;
+  u.volume = volume;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+  isPaused = false;
+  syncBtns();
+}
+
+function syncBtns(){
+  btnVoice.textContent = voiceOn ? '♪' : '▶';
+  btnVoice.title = voiceOn ? 'Mute voice' : 'Enable voice';
+  var speaking = 'speechSynthesis' in window && (window.speechSynthesis.speaking || isPaused);
+  btnPause.disabled = !voiceOn || !speaking;
+  btnPause.textContent = isPaused ? '▶' : '❚❚';
+  btnPause.title = isPaused ? 'Resume' : 'Pause';
+  heroHint.textContent = voiceOn ? "♪ i'm whispering to you" : "tap anywhere — i'll whisper ♡";
+}
+setInterval(syncBtns, 300);
+
+function enableVoice(){
+  if (voiceOn) return;
+  voiceOn = true;
+  tapHint.classList.add('hidden');
+  setTimeout(function(){
+    say("Happy birthday loveee! I made this just for you. Scroll down, bebe ko.", {rate:0.95, pitch:1.3});
+  }, 120);
+  syncBtns();
+}
+
+btnVoice.addEventListener('click', function(e){
+  e.stopPropagation();
+  if (voiceOn){
+    voiceOn = false;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    syncBtns();
+  } else {
+    enableVoice();
+  }
+});
+
+btnPause.addEventListener('click', function(e){
+  e.stopPropagation();
+  if (!('speechSynthesis' in window)) return;
+  if (isPaused){ window.speechSynthesis.resume(); isPaused = false; }
+  else { window.speechSynthesis.pause(); isPaused = true; }
+  syncBtns();
+});
+
+volSlider.addEventListener('input', function(){
+  volume = parseFloat(volSlider.value);
+  volIcon.textContent = volume === 0 ? '🔇' : volume < 0.5 ? '🔈' : '🔊';
+});
+
+/* auto-greet on first interaction */
+function firstTouch(){
+  enableVoice();
+  window.removeEventListener('pointerdown', firstTouch);
+  window.removeEventListener('keydown', firstTouch);
+}
+window.addEventListener('pointerdown', firstTouch, {once:true});
+window.addEventListener('keydown', firstTouch, {once:true});
+
+/* ---------- name field ---------- */
+document.getElementById('name').addEventListener('focus', function(){
+  say("Tell me your name, beautiful.", {rate:1, pitch:1.3});
+});
+
+/* ---------- cake ---------- */
+var candlesOut = false;
+document.getElementById('cakeBtn').addEventListener('click', function(){
+  candlesOut = !candlesOut;
+  var flames = document.querySelectorAll('.flame');
+  flames.forEach(function(f){ f.style.display = candlesOut ? 'none' : ''; });
+  document.getElementById('cakeLabel').textContent = candlesOut ? '♡ WISH MADE ♡' : 'TAP TO BLOW';
+  if (candlesOut) say("Make a wish, my love. I hope it comes true.", {rate:0.9, pitch:1.15});
+});
+
+/* ---------- game ---------- */
+var arena = document.getElementById('arena');
+var scoreEl = document.getElementById('score');
+var score = 0;
+var POP_LINES = ["I love you!","You're amazing.","Happy birthday, my love.","One more, you got this.","So cute.","Pop pop pop!","My favorite person."];
+var popIdx = 0;
+
+function spawnBalloon(){
+  if (arena.children.length > 8) return;
+  var hue = Math.random() > 0.5 ? 335 : 300;
+  var emoji = Math.random() > 0.6 ? '♡' : '✦';
+  var dur = 5 + Math.random()*3;
+  var x = Math.random()*90 + 2;
+
+  var btn = document.createElement('button');
+  btn.className = 'balloon';
+  btn.style.left = x+'%';
+  btn.style.animation = 'balloonRise '+dur+'s linear forwards';
+
+  var bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = emoji;
+  bubble.style.background = 'oklch(0.75 0.25 '+hue+')';
+  bubble.style.boxShadow = '0 0 18px oklch(0.75 0.25 '+hue+')';
+
+  var str = document.createElement('div');
+  str.className = 'string';
+  str.style.background = 'oklch(0.75 0.25 '+hue+' / .5)';
+
+  btn.appendChild(bubble);
+  btn.appendChild(str);
+
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var rect = btn.getBoundingClientRect();
+    var pr = arena.getBoundingClientRect();
+    var fx = document.createElement('div');
+    fx.className = 'pop-fx';
+    fx.textContent = '♡';
+    fx.style.left = (rect.left - pr.left)+'px';
+    fx.style.top = (rect.top - pr.top)+'px';
+    arena.appendChild(fx);
+    setTimeout(function(){ fx.remove(); }, 500);
+    btn.remove();
+    score++;
+    scoreEl.textContent = String(score).padStart(2,'0');
+    var line = POP_LINES[popIdx % POP_LINES.length]; popIdx++;
+    say(line, {rate:1.05, pitch:1.3});
+  });
+
+  btn.addEventListener('animationend', function(){ btn.remove(); });
+  arena.appendChild(btn);
+}
+setInterval(spawnBalloon, 900);
+
+/* ---------- kiss ---------- */
+var kiss = document.getElementById('kissZone');
+kiss.addEventListener('click', function(e){
+  var rect = kiss.getBoundingClientRect();
+  var fx = document.createElement('div');
+  fx.className = 'kiss-fx';
+  fx.textContent = '♡';
+  fx.style.left = (e.clientX - rect.left)+'px';
+  fx.style.top = (e.clientY - rect.top)+'px';
+  kiss.appendChild(fx);
+  setTimeout(function(){ fx.remove(); }, 1400);
+  setTimeout(() => say("Mwaps...", {rate:0.5, pitch:0.95}), 0);
+  setTimeout(() => say("...mwaps...", {rate:0.45, pitch:0.9}), 900);
+});
+</script>
+</body>
+</html>
